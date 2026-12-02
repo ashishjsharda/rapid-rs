@@ -1,4 +1,4 @@
-# 🚀 rapid-rs
+# rapid-rs
 
 **Zero-config, batteries-included web framework for Rust**  
 *FastAPI meets Spring Boot - Build production-ready APIs in minutes, not days*
@@ -9,21 +9,21 @@
 
 ---
 
-## ✨ What's New in v0.5.0
+## What's New in v0.5.0
 
-**🎉 Phase 4 Complete - Full-Stack Features!**
+Phase 4 is complete: full-stack features.
 
-- **🔷 GraphQL** - First-class GraphQL support with async-graphql + interactive playground
-- **📧 Email/SMS** - SMTP email and Twilio SMS notifications out of the box
-- **📁 File Uploads** - Multipart uploads with local storage backend
-- **🖥️ Admin Dashboard** - Embedded web UI with real-time stats and health monitoring
-- **🗄️ More Databases** - SQLite and MySQL backends in addition to PostgreSQL
+- **GraphQL** - First-class GraphQL support with async-graphql + interactive playground
+- **Email/SMS** - SMTP email and Twilio SMS notifications out of the box
+- **File Uploads** - Multipart uploads with local storage backend
+- **Admin Dashboard** - Embedded web UI with real-time stats and health monitoring
+- **More Databases** - SQLite and MySQL backends in addition to PostgreSQL
 
 [See full changelog](https://github.com/ashishjsharda/rapid-rs/blob/main/CHANGELOG.md)
 
 ---
 
-## 🎯 Why rapid-rs?
+## Why rapid-rs?
 
 Stop wasting time on boilerplate. Get a production-ready API with authentication, database, validation, and more - **all configured automatically**.
 
@@ -33,21 +33,21 @@ use rapid_rs::rapid;
 #[rapid]
 async fn main() {
     // That's it! You now have:
-    // ✅ REST API with OpenAPI docs
-    // ✅ Database migrations
-    // ✅ JWT authentication
-    // ✅ Request validation
-    // ✅ Error handling
-    // ✅ Logging & tracing
+    // - REST API with OpenAPI docs
+    // - Database migrations
+    // - JWT authentication
+    // - Request validation
+    // - Error handling
+    // - Logging & tracing
     // And much more...
 }
 ```
 
-**Visit:** `http://localhost:8080/swagger-ui` for interactive API docs!
+Interactive API docs are served at `http://localhost:8080/swagger-ui`.
 
 ---
 
-## 🚀 Quick Start
+## Quick Start
 
 ### Installation
 
@@ -80,23 +80,23 @@ async fn get_user(id: web::Path<i32>) -> Json<User> {
 
 #[rapid]
 async fn main() {
-    // Your API is live at http://localhost:8080 🎉
+    // API is live at http://localhost:8080
 }
 ```
 
 ---
 
-## 🎨 Features
+## Features
 
 ### Core Features (Always Available)
 
-- ✅ **REST API** - Built on Axum for blazing-fast performance
-- ✅ **OpenAPI/Swagger** - Auto-generated interactive documentation
-- ✅ **Database** - SQLx integration with migrations
-- ✅ **Validation** - Request/response validation with `validator`
-- ✅ **Error Handling** - Consistent, user-friendly error responses
-- ✅ **Logging** - Structured logging with `tracing`
-- ✅ **Configuration** - Environment-based config management
+- **REST API** - Built on Axum for blazing-fast performance
+- **OpenAPI/Swagger** - Auto-generated interactive documentation
+- **Database** - SQLx integration with migrations
+- **Validation** - Request/response validation with `validator`
+- **Error Handling** - Consistent, user-friendly error responses
+- **Logging** - Structured logging with `tracing`
+- **Configuration** - Environment-based config management
 
 ### Authentication (`auth` feature)
 
@@ -117,7 +117,7 @@ async fn profile(user: AuthUser) -> Json<User> {
 }
 ```
 
-### Background Jobs (`jobs` feature) 🆕
+### Background Jobs (`jobs` feature) (new)
 
 ```rust
 use rapid_rs::jobs::{JobQueue, JobPriority};
@@ -138,7 +138,7 @@ queue.schedule(
 ).await?;
 ```
 
-### WebSocket (`websocket` feature) 🆕
+### WebSocket (`websocket` feature) (new)
 
 ```rust
 use rapid_rs::websocket::{WebSocketServer, WebSocketHandler};
@@ -150,7 +150,7 @@ app.merge(ws_server.routes());
 // WebSocket ready at ws://localhost:8080/ws
 ```
 
-### Caching (`cache` feature) 🆕
+### Caching (`cache` feature) (new)
 
 ```rust
 use rapid_rs::cache::{Cache, CacheConfig};
@@ -168,7 +168,7 @@ let user = cache.get_or_compute(
 ).await?;
 ```
 
-### Rate Limiting (`rate-limit` feature) 🆕
+### Rate Limiting (`rate-limit` feature) (new)
 
 ```rust
 use rapid_rs::rate_limit::{RateLimiter, RateLimitConfig};
@@ -186,7 +186,7 @@ app.layer(axum::middleware::from_fn_with_state(
 ));
 ```
 
-### Metrics (`observability` feature) 🆕
+### Metrics (`observability` feature) (new)
 
 ```rust
 use rapid_rs::metrics::MetricsExporter;
@@ -197,7 +197,7 @@ let metrics = MetricsExporter::new();
 app.merge(metrics.routes());
 ```
 
-### Feature Flags (`feature-flags` feature) 🆕
+### Feature Flags (`feature-flags` feature) (new)
 
 ```rust
 use rapid_rs::feature_flags::{FeatureFlags, FeatureConfig};
@@ -215,7 +215,7 @@ if flags.is_enabled("dark_mode", Some(&user_id)) {
 }
 ```
 
-### Multi-Tenancy (`multi-tenancy` feature) 🆕
+### Multi-Tenancy (`multi-tenancy` feature) (new)
 
 ```rust
 use rapid_rs::multi_tenancy::{TenantContext, TenantExtractor};
@@ -228,7 +228,7 @@ async fn get_data(tenant: TenantExtractor) -> Json<Data> {
 }
 ```
 
-### GraphQL (`graphql` feature) 🆕
+### GraphQL (`graphql` feature) (new)
 
 ```rust
 use rapid_rs::graphql::{graphql_routes, EmptyMutation, EmptySubscription, Object, Schema, SimpleObject};
@@ -250,7 +250,7 @@ let schema = Schema::build(QueryRoot, EmptyMutation, EmptySubscription).finish()
 app.merge(graphql_routes(schema));
 ```
 
-### Email/SMS Notifications (`notifications` feature) 🆕
+### Email/SMS Notifications (`notifications` feature) (new)
 
 ```rust
 use rapid_rs::notifications::{NotificationService, EmailConfig, EmailMessage};
@@ -271,7 +271,7 @@ service.send_email(
 ).await?;
 ```
 
-### File Uploads (`file-uploads` feature) 🆕
+### File Uploads (`file-uploads` feature) (new)
 
 ```rust
 use rapid_rs::uploads::{FileUploadService, UploadConfig, upload_routes};
@@ -288,7 +288,7 @@ let service = Arc::new(FileUploadService::new(
 app.merge(upload_routes(service));
 ```
 
-### Admin Dashboard (`admin` feature) 🆕
+### Admin Dashboard (`admin` feature) (new)
 
 ```rust
 use rapid_rs::admin::{AdminConfig, admin_routes};
@@ -303,7 +303,7 @@ app.merge(admin_routes(
 
 ---
 
-## 📦 Feature Flags
+## Feature Flags
 
 Choose the features you need:
 
@@ -334,7 +334,7 @@ rapid-rs = { version = "0.5", features = [
 
 ---
 
-## 🏗️ Architecture
+## Architecture
 
 ```
 rapid-rs
@@ -357,7 +357,7 @@ rapid-rs
 
 ---
 
-## 📚 Documentation
+## Documentation
 
 - **[Getting Started Guide](https://docs.rs/rapid-rs/latest/rapid_rs/#getting-started)**
 - **[API Reference](https://docs.rs/rapid-rs)**
@@ -366,19 +366,19 @@ rapid-rs
 
 ---
 
-## 🤝 Contributing
+## Contributing
 
 Contributions welcome! Please read our [Contributing Guide](https://github.com/ashishjsharda/rapid-rs/blob/main/CONTRIBUTING.md) first.
 
 ---
 
-## 📜 License
+## License
 
 MIT License - see [LICENSE-MIT](https://github.com/ashishjsharda/rapid-rs/blob/main/LICENSE-MIT) or [LICENSE-APACHE](https://github.com/ashishjsharda/rapid-rs/blob/main/LICENSE-APACHE) file for details
 
 ---
 
-## 🙏 Credits
+## Credits
 
 Built with:
 - [Axum](https://github.com/tokio-rs/axum) - Web framework
@@ -389,20 +389,20 @@ Built with:
 
 ---
 
-## 🎯 Roadmap
+## Roadmap
 
-### Phase 1 ✅ (v0.1.0)
+### Phase 1 (done, v0.1.0)
 - Core REST API framework
 - Database integration
 - OpenAPI documentation
 
-### Phase 2 ✅ (v0.2.0 - v0.3.0)
+### Phase 2 (done, v0.2.0 - v0.3.0)
 - JWT Authentication
 - Password hashing
 - Role-based access control
 - Testing utilities
 
-### Phase 3 ✅ (v0.4.0)
+### Phase 3 (done, v0.4.0)
 - Background jobs
 - WebSocket support
 - Caching layer
@@ -411,14 +411,14 @@ Built with:
 - Feature flags
 - Multi-tenancy
 
-### Phase 4 ✅ (v0.5.0)
+### Phase 4 (done, v0.5.0)
 - GraphQL support
 - Email/SMS notifications
 - File uploads
 - Admin dashboard
 - More database backends (SQLite + MySQL)
 
-### Phase 5 📋 (Future)
+### Phase 5 (planned)
 - Serverless deployment
 - CLI code generation
 - Plugin system
@@ -426,10 +426,10 @@ Built with:
 
 ---
 
-## ⭐ Star History
+## Support
 
-If rapid-rs helps you build faster, give us a star! ⭐
+If rapid-rs saves you time, a GitHub star helps others find it.
 
 ---
 
-**Made with ❤️ for the Rust community**
+Built for the Rust community.
